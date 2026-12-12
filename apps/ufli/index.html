@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UFLI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f9;color:#182e49;font:16px/1.45 system-ui,sans-serif}
+main,nav{max-width:1180px;margin:auto;padding:20px clamp(14px,4vw,52px)}
+header{background:#122f50;color:white;border-bottom:4px solid #ff8955}
+nav,.bar,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between}
+.brand{font:bold 29px Georgia;letter-spacing:1px;color:white}
+a{text-decoration:none;color:inherit}
+h1{font: bold clamp(30px,4vw,46px)/1.15 Georgia;margin:16px 0}
+h2{font-size:20px;margin:0 0 14px}
+section{margin:30px 0}
+small,.muted{color:#52677d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.tile,button,.btn,input,select{font:inherit;color:inherit;background:white;border:1px solid #cdd7e2;border-radius:9px;padding:10px 14px;min-width:0}
+.tile{display:flex;flex-direction:column;gap:5px;min-height:95px;box-shadow:0 2px 3px #102b4706}
+.tile strong{color:#165997;font-size:19px}
+.tile span{font-family:Arial,sans-serif}
+.tile:hover,.btn:hover,button:hover{border-color:#2467a3;background:#edf6ff}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid #e3682d}
+input{flex:1;min-width:160px}
+select{max-width:100%}
+.tools{position:sticky;top:0;z-index:1;background:#f5f6f9;padding:10px 0;border-bottom:1px solid #d9e1ec}
+[aria-pressed=true]{background:#164e82!important;color:white}
+figure{margin:16px auto 34px;max-width:1040px}
+figcaption{margin:8px 0;color:#48627b}
+.sheet{background:white;box-shadow:0 3px 18px #19385c16;overflow:auto}
+img,svg{width:100%;display:block}
+.zoom img,.zoom svg{min-width:1350px}
+[hidden]{display:none!important}
+svg{font-family:Arial,sans-serif}
+@media(max-width:600px){.tools{gap:6px;font-size:14px}.tools button,.tools a{padding:8px}.grid{grid-template-columns:1fr 1fr}.tile{padding:10px}nav{padding-block:12px}}
+@media print{header,.tools,.bar,figcaption,h1,p{display:none}main,figure{padding:0;margin:0}figure{break-after:page}.sheet{box-shadow:none}img,svg{min-width:0!important;max-height:96vh;object-fit:contain}}
+article{white-space:pre-line;background:white;padding:18px 24px;border-radius:10px;margin:12px auto;font-size:19px}
+article small{font-size:14px;color:#165997;font-weight:bold}
+</style>
+<header><nav><a class="brand" href="#">UFLI</a><a href="#">All lessons</a></nav></header>
+<main></main>
+<script src="local/book.js"></script>
+<script src="local/ready.js"></script>
+<script src="app.js"></script>
+</html>
