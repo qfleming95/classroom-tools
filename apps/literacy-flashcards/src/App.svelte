@@ -74,10 +74,14 @@
     ? `${window.location.protocol}//${window.location.hostname}:5173/`
     : new URL('../', new URL(import.meta.env.BASE_URL, window.location.origin)).pathname
 
+  const wordGames = [
+    { id: 'classroom-wordle', name: 'Classroom Wordle', preview: 'ClassroomWordle-screenshot.png', color: '#f2dba5', description: 'Guess the hidden word.' },
+    { id: 'classroom-connections', name: 'Classroom Connections', preview: 'ClassroomConnections-screenshot.png', color: '#dedafa', description: 'Sort 16 words into four groups.' },
+  ]
+
   function fitCards(grid: HTMLElement) {
     function update() {
-      const count = grid.childElementCount
-      if (!count) return
+      const count = grid.childElementCount - wordGames.length - 1
 
       const style = getComputedStyle(grid)
       const bounds = grid.getBoundingClientRect()
@@ -90,9 +94,9 @@
       let bestSize = 0
 
       for (let candidate = 1; candidate <= maxColumns; candidate++) {
-        const rows = Math.ceil(count / candidate)
+        const rows = Math.ceil(wordGames.length / candidate) + Math.ceil(count / candidate)
         const cardWidth = (width - (candidate - 1) * gap) / candidate
-        const cardHeight = (height - (rows - 1) * gap) / rows
+        const cardHeight = (height - 1 - rows * gap) / rows
         if (cardHeight < 8 * rem) continue
 
         // Prefer the layout with the most room for previews and labels.
@@ -104,6 +108,7 @@
       }
 
       grid.style.setProperty('--columns', String(columns))
+      grid.style.setProperty('--game-rows', String(Math.ceil(wordGames.length / columns)))
     }
 
     update()
@@ -447,6 +452,18 @@
     <main class="sets-main">
       <h1>Literacy Tools</h1>
       <div class="set-grid" use:fitCards>
+        {#each wordGames as game (game.id)}
+          <a class="set-card" href={`${hubUrl}${game.id}/`}>
+            <span class="set-preview" style={`--preview-background: ${game.color}`}>
+              <img src={`${hubUrl}images/${game.preview}`} alt="" />
+            </span>
+            <span class="set-copy">
+              <span class="set-title">{game.name} <span aria-hidden="true">↗</span></span>
+              <span class="set-bottom">{game.description}</span>
+            </span>
+          </a>
+        {/each}
+        <hr class="set-divider" />
         {#each landingSets as set (set.id)}
           {@const progress = sessions[deckSessionKey(set.id)]?.position ?? 0}
           <button class="set-card" onclick={(event) => set.id === 'nonsense-words' ? showNonsensePicker(event.currentTarget) : openDeck(set.id)}

@@ -213,13 +213,22 @@ function showStatus(message: string) {
   byId('status').textContent = message
   byId('status').hidden = false
 }
-byId('fullscreen').addEventListener('click', async () => {
+const fullscreenButton = byId<HTMLButtonElement>('fullscreen')
+const fullscreenStatus = byId('fullscreen-status')
+fullscreenButton.addEventListener('click', async () => {
+  fullscreenStatus.textContent = ''
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
     else await document.documentElement.requestFullscreen()
-  } catch { showStatus('Fullscreen is unavailable in this browser.') }
+  } catch {
+    fullscreenStatus.textContent = 'Fullscreen is unavailable in this browser.'
+  }
 })
-document.addEventListener('fullscreenchange', () => { byId('fullscreen').textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen' })
+document.addEventListener('fullscreenchange', () => {
+  const label = document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen'
+  fullscreenButton.setAttribute('aria-label', label)
+  fullscreenButton.title = label
+})
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !lessonDialog.open && !tilesDialog.open && sidebar.classList.contains('open')) setSidebar(false)
 })

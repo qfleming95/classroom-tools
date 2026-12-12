@@ -15,6 +15,9 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px sol
 #home-link svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 h1 { margin: 0; font-size: 19px; font-weight: 600; }
 #lesson-label { color: #626b72; font-size: 14px; }
+.exit-fullscreen-icon, :fullscreen .enter-fullscreen-icon { display: none; }
+:fullscreen .exit-fullscreen-icon { display: inline; }
+#fullscreen-status:empty { margin: 0; }
 #sidebar-toggle { font-size: 20px; }
 #board { max-width: 1800px; margin: auto; padding: 0 clamp(16px, 3vw, 52px) 24px; }
 .word-stage { min-height: clamp(140px, 23dvh, 275px); padding-block: 4px; display: grid; place-items: center; position: relative; }

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Build and blend words with colour-coded grapheme banks and UFLI lesson presets."><title>Blending Board</title>  <script type="module" crossorigin src="/classroom-tools/blending-board/assets/index-D-lrsYwg.js"></script>
-  <link rel="stylesheet" crossorigin href="/classroom-tools/blending-board/assets/index-tUJCjAN5.css">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Build and blend words with colour-coded grapheme banks and UFLI lesson presets."><title>Blending Board</title>  <script type="module" crossorigin src="/classroom-tools/blending-board/assets/index-DwecDe30.js"></script>
+  <link rel="stylesheet" crossorigin href="/classroom-tools/blending-board/assets/index-n1bbLIdY.css">
 </head>
 <body>
   <header class="topbar">
@@ -15,17 +15,24 @@
       <button id="clear-word">Clear Word</button>
       <button id="choose-tiles">Choose Tiles</button>
       <button id="share-blending-board" class="icon-button" type="button"></button>
+      <button id="fullscreen" class="icon-button" type="button" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="enter-fullscreen-icon" d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>
+          <path class="exit-fullscreen-icon" d="M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6"/>
+        </svg>
+      </button>
       <button id="sidebar-toggle" class="icon-button" aria-label="Open settings" aria-controls="sidebar" aria-expanded="false" title="Settings">☰</button>
     </div>
   </header>
   <main id="board">
+    <p id="fullscreen-status" role="status" class="muted"></p>
     <section class="word-stage" aria-label="Blended word"><div id="word" role="status" aria-live="polite" aria-atomic="true"></div><p id="empty-hint">Choose segments to build a word.</p></section>
     <div id="banks" aria-label="Segment banks"></div>
   </main>
   <aside id="sidebar" aria-label="Settings" inert>
     <div class="sidebar-header"><h2>Blending Board</h2><button class="icon-button" id="sidebar-close" aria-label="Close settings">×</button></div>
     <section class="settings-section"><button id="ufli-open" class="wide">UFLI Lessons</button><p id="lesson-details" class="muted">Choose a lesson to load its segment banks.</p></section>
-    <section class="settings-section"><h3>Board</h3><label class="highlight-option"><input id="highlight-segments" type="checkbox"> Highlight segments in the word</label><button id="customize" class="wide">Choose tiles</button><button id="basic-board" class="wide">Reset to basic tiles</button><button id="fullscreen" class="wide">Enter fullscreen</button><p id="status" role="status" class="muted" hidden></p></section>
+    <section class="settings-section"><h3>Board</h3><label class="highlight-option"><input id="highlight-segments" type="checkbox"> Highlight segments in the word</label><button id="customize" class="wide">Choose tiles</button><button id="basic-board" class="wide">Reset to basic tiles</button><p id="status" role="status" class="muted" hidden></p></section>
     <section class="settings-section"><h3>Edit segments</h3><p class="muted">Separate tiles with commas. Letter groups stay together on one tile.</p><form id="segments-form"><label>Initial<textarea id="edit-initial" rows="2" spellcheck="false"></textarea></label><label>Middle<textarea id="edit-middle" rows="2" spellcheck="false"></textarea></label><label>Final<textarea id="edit-final" rows="2" spellcheck="false"></textarea></label><label>+ Ending<textarea id="edit-ending" rows="2" spellcheck="false"></textarea></label><button class="wide" type="submit">Apply segments</button></form></section>
     <section class="settings-section" id="chain-section" hidden><h3>Lesson word chain</h3><p id="chain" class="muted"></p></section>
     <section class="settings-section"><h3>How to use</h3><p class="muted">Tap a tile to use that segment. Tap it again to remove it. Escape closes settings and pop-ups.</p><p class="muted">Inspired by the <a href="https://ufli.education.ufl.edu/tdr/file/bca9ju45kvvrvoan@research.dwi.ufl.edu_op.n?embed" target="_blank" rel="noopener noreferrer">UFLI Blending Board</a>.</p></section>
