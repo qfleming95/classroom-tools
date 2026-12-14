@@ -452,6 +452,25 @@
     <main class="sets-main">
       <h1>Literacy Tools</h1>
       <div class="set-grid" use:fitCards>
+        {#if import.meta.env.VITE_HAS_UFLI === 'true'}
+          <a class="set-card" href="/literacy-flashcards/ufli/" aria-label="Open UFLI">
+            <span class="set-preview" style="--preview-background: #e3edf7">
+              <svg class="card-art" width="960" height="600" viewBox="0 0 960 600" aria-hidden="true">
+                <path fill="white" stroke="#224971" stroke-width="12" d="M140 130 Q310 75 480 150 Q650 75 820 130 V475 Q650 420 480 495 Q310 420 140 475 Z M480 150 V495"/>
+                <g text-anchor="middle" font-size="125" fill="#163e65">
+                  <text x="310" y="340">sh</text>
+                  <text x="650" y="340">/ʃ/</text>
+                </g>
+                <path stroke="#ed8049" stroke-width="14" stroke-linecap="round" d="M240 385 H380 M580 385 H720"/>
+              </svg>
+            </span>
+            <span class="set-copy">
+              <span class="set-count">A–J · 1–128</span>
+              <span class="set-title">UFLI <span aria-hidden="true">↗</span></span>
+              <span class="set-bottom">Browse Foundations lessons, slides and transcripts</span>
+            </span>
+          </a>
+        {/if}
         {#each wordGames as game (game.id)}
           <a class="set-card" href={`${hubUrl}${game.id}/`}>
             <span class="set-preview" style={`--preview-background: ${game.color}`}>

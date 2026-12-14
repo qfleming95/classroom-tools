@@ -13,14 +13,8 @@ nav{justify-content:space-between}
 .brand{font:bold 29px Georgia;letter-spacing:1px;color:white}
 a{text-decoration:none;color:inherit}
 h1{font: bold clamp(30px,4vw,46px)/1.15 Georgia;margin:16px 0}
-h2{font-size:20px;margin:0 0 14px}
-section{margin:30px 0}
 small,.muted{color:#52677d}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
 .tile,button,.btn,input,select{font:inherit;color:inherit;background:white;border:1px solid #cdd7e2;border-radius:9px;padding:10px 14px;min-width:0}
-.tile{display:flex;flex-direction:column;gap:5px;min-height:95px;box-shadow:0 2px 3px #102b4706}
-.tile strong{color:#165997;font-size:19px}
-.tile span{font-family:Arial,sans-serif}
 .tile:hover,.btn:hover,button:hover{border-color:#2467a3;background:#edf6ff}
 button,select{cursor:pointer}
 :focus-visible{outline:3px solid #e3682d}
@@ -35,14 +29,63 @@ img,svg{width:100%;display:block}
 .zoom img,.zoom svg{min-width:1350px}
 [hidden]{display:none!important}
 svg{font-family:Arial,sans-serif}
-@media(max-width:600px){.tools{gap:6px;font-size:14px}.tools button,.tools a{padding:8px}.grid{grid-template-columns:1fr 1fr}.tile{padding:10px}nav{padding-block:12px}}
+@media(max-width:600px){.tools{gap:6px;font-size:14px}.tools button,.tools a{padding:8px}nav{padding-block:12px}}
 @media print{header,.tools,.bar,figcaption,h1,p{display:none}main,figure{padding:0;margin:0}figure{break-after:page}.sheet{box-shadow:none}img,svg{min-width:0!important;max-height:96vh;object-fit:contain}}
 article{white-space:pre-line;background:white;padding:18px 24px;border-radius:10px;margin:12px auto;font-size:19px}
 article small{font-size:14px;color:#165997;font-weight:bold}
+.directory nav,.directory main{max-width:1400px;padding:6px 2vw}
+.directory nav a:nth-child(2){display:none}
+.directory .brand{font-size:22px}
+.directory .brand::after{content:' Foundations'}
+@media(min-width:880px){.directory select:first-of-type{max-width:20vw}.directory input[type=search]{min-width:110px}}
+.directory .bar{gap:6px;margin-bottom:5px}
+.directory input,.directory select{padding:4px 9px;font-size:14px;border-radius:6px}
+.directory section{display:grid;grid-template-columns:clamp(160px,20vw,275px) 1fr;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #dce3ec}
+.directory h2{margin:0;font-size:clamp(12px,1.12vw,16px);line-height:1.12}
+.grid{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:4px}
+.tile{display:grid;place-items:center;padding:0;height:clamp(24px,calc((100dvh - 182px)/16),44px);border-radius:5px;font-size:clamp(12px,1.15vw,17px);font-weight:650;color:#145691;font-variant-numeric:tabular-nums}
+.tile:hover,.tile:focus-visible{background:#164e82;color:white}
+@media(max-width:879px){
+  .directory section{display:block;padding:5px 0}
+  .directory h2{margin-bottom:4px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(38px,1fr))}
+  .tile{height:32px;font-size:14px}
+}
+.paper{padding:2.5%;background:white;color:#182332;container-type:inline-size}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:2.8%}
+.columns>div{min-width:0}
+.line{position:relative;cursor:text;line-height:1.27;font-family:Arial,sans-serif;font-size:1.9cqw;min-height:1.25em}
+.line span{display:block;position:relative;padding-right:.12em;overflow-wrap:anywhere}
+.line:hover{outline:1px solid #c5893b}
+.level2,.level1{font-weight:bold;padding-block:.25em;margin-top:.18em;background:#dbe4f6;color:#163252}
+.level2{padding-block:.5em;background:#195292;color:white}
+.level3{font-weight:700;padding:.9em .65em;background:#e85a22;color:white;text-align:center;font-size:2.1cqw;border-radius:.6em .6em 0 0}
+.marker{position:absolute;right:100%;top:0;height:100%;width:1.2em;padding:0;border:0;background:none;color:#789;font-size:1em;opacity:0}
+.line:hover .marker,.marker:focus-visible,.flagged .marker{opacity:1}
+.flagged .marker{color:#c4550e}
+.paper .columns .line{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+.paper .line span{grid-area:1/1;align-self:start;min-width:0}
+.zoom .paper{min-width:1350px}
+dialog{border:0;border-radius:14px;width:min(900px,96vw);color:inherit;padding:20px;box-shadow:0 12px 55px #11223338}
+dialog::backdrop{background:#0d2039a3}
+dialog .close,.save{margin-left:auto}
+dialog svg{border:1px solid #ccd7e6;margin-top:12px}
+dialog p{font-size:14px}
+dialog small{display:block;margin-top:8px}
+.fields,.symbols{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.fields input{min-width:min(250px,100%);font-size:19px}
+.symbols button{padding:4px 10px}
+.save,.proof{color:white;background:#18548e}
+.save:hover,.proof:hover{background:#12345c}
+.directory .bar button{padding:4px 9px;font-size:14px}
+@media(max-width:760px){.columns{display:block;padding-inline:3%}.line{font-size:3.75cqw}.level3{font-size:4cqw}.tools{position:static}}
+@media print{.marker{display:none}.line{font-size:1.64cqw}.paper{print-color-adjust:exact}}
+
 </style>
 <header><nav><a class="brand" href="#">UFLI</a><a href="#">All lessons</a></nav></header>
 <main></main>
 <script src="local/book.js"></script>
 <script src="local/ready.js"></script>
+<script src="local/corrections.js"></script>
 <script src="app.js"></script>
 </html>

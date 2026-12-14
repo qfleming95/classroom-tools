@@ -617,6 +617,8 @@ importers:
         specifier: ^7.2.4
         version: 7.3.1(@types/node@24.10.13)(tsx@4.21.0)
 
+  apps/ufli: {}
+
   packages/launchpad-midi:
     devDependencies:
       typescript:

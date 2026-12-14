@@ -173,10 +173,6 @@ async function probeServer(server: DevServer): Promise<ServerProbe> {
   }
 }
 
-async function waitForServer(server: DevServer, timeoutMs = 30_000): Promise<boolean> {
-  return (await waitForPageTitle(serverUrl(server), expectedTitle(server), timeoutMs)).ready
-}
-
 function handleOutput(name: string, line: string): void {
   const clean = stripAnsi(line).trim()
   rememberLine(name, clean)
@@ -288,7 +284,7 @@ async function main(): Promise<void> {
     }
   }
 
-  for (const server of serversToLaunch) {
+  async function launch(server: DevServer): Promise<void> {
     console.log(`[${server.name}] starting at ${serverUrl(server)}`)
     const child = spawnServer(server.name)
     children.set(server.name, child)
@@ -308,21 +304,21 @@ async function main(): Promise<void> {
       printFailure(server.name, code, signal)
       shutdown(code ?? 1)
     })
+
+    const result = await waitForPageTitle(serverUrl(server), expectedTitle(server), 60_000)
+    if (!result.ready) {
+      console.error(`Timed out waiting for ${server.name} on port ${server.port}. Last response: ${result.actualTitle ?? 'no response'}.`)
+      for (const line of recentLogs.get(server.name) ?? []) console.error(line)
+      shutdown(1)
+    }
   }
 
-  const readiness = await Promise.all(
-    serversToLaunch.map(async (server) => ({
-      server,
-      ready: await waitForServer(server),
-    })),
-  )
-  const timedOut = readiness.find(({ ready }) => !ready)
-
-  if (timedOut) {
-    console.error(`Timed out waiting for ${timedOut.server.name} on port ${timedOut.server.port}.`)
-    shutdown(1)
-    return
+  // Limit concurrent pnpm and Vite startup work on cold launches.
+  const pending = serversToLaunch.values()
+  const startNext = async () => {
+    for (const server of pending) await launch(server)
   }
+  await Promise.all(Array.from({ length: 5 }, startNext))
 
   const staleHubRoute = await findStaleHubRoute()
   if (staleHubRoute) {

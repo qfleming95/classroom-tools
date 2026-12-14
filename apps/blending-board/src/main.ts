@@ -229,7 +229,14 @@ document.addEventListener('fullscreenchange', () => {
   fullscreenButton.setAttribute('aria-label', label)
   fullscreenButton.title = label
 })
+const fullPageButton = byId<HTMLButtonElement>('full-page')
+function setFullPage(active: boolean) {
+  document.body.classList.toggle('full-page', active)
+  fullPageButton.textContent = active ? 'Exit Full Page' : 'Full Page'
+}
+fullPageButton.addEventListener('click', () => setFullPage(!document.body.classList.contains('full-page')))
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.classList.contains('full-page')) setFullPage(false)
   if (event.key === 'Escape' && !lessonDialog.open && !tilesDialog.open && sidebar.classList.contains('open')) setSidebar(false)
 })
 document.addEventListener('pointerdown', event => {
